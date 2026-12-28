@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -15,25 +16,29 @@ namespace UserForm.Lab5
 
         protected void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (Page.IsValid)
-            {
-                string username = txtUsername.Text.Trim();
-                string password = txtPassword.Text;
-                string role = rbUser.Checked ? "User" : "Admin";
+            if (!Page.IsValid)
+                return;
 
-         
-                // Display success message
-                lblMessage.Text = $"Registration successful! Username: {username}, Role: {role}";
-                lblMessage.CssClass = "message-label success-message";
+            string username = txtUsername.Text.Trim();
+            string password = txtPassword.Text;
+            string email = txtEmail.Text.Trim();
+            string role = rbUser.Checked ? "User" : "Admin";
 
+            string connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["dbconnection"].ConnectionString;
+            const string query = "INSERT INTO dbo.users (Username, Password, Email, Type) VALUES (@Username, @Password, @Email, @Type);";
 
-                // Clear form fields
-                txtUsername.Text = "";
-                txtPassword.Text = "";
-                txtConfirmPassword.Text = "";
-                rbUser.Checked = false;
-                rbAdmin.Checked = false;
-            }
+            using (SqlConnection connection = new SqlConnection(connectionString))
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Username", username);
+                    command.Parameters.AddWithValue("@Password", password);
+                    command.Parameters.AddWithValue("@Email", email);
+                    command.Parameters.AddWithValue("@Type", role);
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+
+            lblMessage.Text = $"Registration successful! Username: {username}, Role: {role}, Email: {email}";
         }
 
         public void ValidateRole(object source, ServerValidateEventArgs args)

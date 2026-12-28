@@ -171,6 +171,19 @@ input[type="radio"] {
             </div>
 
             <div class="form-group">
+                <label class="field-label" for="txtEmail">
+                  Email <span class="required-mark">*</span>
+                </label>
+                <asp:TextBox ID="txtEmail" runat="server"
+                    placeholder="Enter your email"></asp:TextBox>
+                <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server"
+                    ControlToValidate="txtEmail"
+                    ErrorMessage="Email is required"
+                    CssClass="validation-message"
+                    Display="Dynamic"></asp:RequiredFieldValidator>
+                </div>
+
+            <div class="form-group">
                 <span class="field-label">
                     Role <span class="required-mark">*</span>
                 </span>
