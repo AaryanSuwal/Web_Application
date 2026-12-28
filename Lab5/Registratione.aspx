@@ -25,8 +25,8 @@ body {
 
 .registration-container {
     width: 100%;
-    max-width: 400px;
-    padding: 32px;
+    max-width: 800px;
+    padding: 24px;
     border: 1px solid #000;
     background-color: #fff;
 }
@@ -49,7 +49,7 @@ body {
 
 input[type="text"],
 input[type="password"] {
-    width: 100%;
+    width: 450px;
     padding: 16px;
     border: 1px solid #000;
     background-color: #fff;
