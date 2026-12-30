@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
@@ -12,6 +13,7 @@ namespace UserForm.Lab5
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+           
         }
 
         protected void btnSubmit_Click(object sender, EventArgs e)
@@ -39,11 +41,19 @@ namespace UserForm.Lab5
                 }
 
             lblMessage.Text = $"Registration successful! Username: {username}, Role: {role}, Email: {email}";
+            RefreshBtn_Click(sender, e);
+
         }
 
         public void ValidateRole(object source, ServerValidateEventArgs args)
         {
             args.IsValid = rbUser.Checked || rbAdmin.Checked;
+        }
+
+        protected void RefreshBtn_Click(object sender, EventArgs e)
+        {
+            GridView1.DataBind();
+
         }
     }
 }

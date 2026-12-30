@@ -208,6 +208,22 @@ input[type="radio"] {
             <asp:Label ID="lblMessage" runat="server"
                 CssClass="message-label"></asp:Label>
         </div>
+        <p style="margin-left: 440px">
+            <asp:GridView ID="GridView1" runat="server" AutoGenerateColumns="False" DataKeyNames="ID" DataSourceID="FromUserTable">
+                <Columns>
+                    <asp:BoundField DataField="username" HeaderText="username" SortExpression="username" />
+                    <asp:BoundField DataField="ID" HeaderText="ID" InsertVisible="False" ReadOnly="True" SortExpression="ID" />
+                    <asp:BoundField DataField="type" HeaderText="type" SortExpression="type" />
+                    <asp:BoundField DataField="email" HeaderText="email" SortExpression="email" />
+                </Columns>
+            </asp:GridView>
+            <asp:SqlDataSource ID="FromUserTable" runat="server" ConnectionString="<%$ ConnectionStrings:dbconnection %>" SelectCommand="SELECT [username], [ID], [type], [email] FROM [users]"></asp:SqlDataSource>
+        </p>
+        <p style="margin-left: 440px">
+            &nbsp;</p>
+        <p style="margin-left: 440px">
+            <asp:Button ID="RefreshBtn" runat="server" Text="Refresh" OnClick="RefreshBtn_Click" CausesValidation="false"/>
+        </p>
     </form>
 </body>
 </html>
